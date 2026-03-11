@@ -36,13 +36,12 @@
 /*
  * ensure all of data on socket comes through. f==read || f==write
  */
-ssize_t
-atomicio(f, fd, _s, n)
-	ssize_t (*f) ();
-	int fd;
-	void *_s;
-	size_t n;
-{
+ssize_t atomicio(
+	ssize_t (*f) (int, const void*, size_t),
+	int fd,
+	void *_s,
+	size_t n
+) {
 	char *s = _s;
 	ssize_t res, pos = 0;
 

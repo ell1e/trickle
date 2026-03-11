@@ -176,14 +176,16 @@ trickled_recvmsg(struct msg *msg)
 	if (trickled_sock == -1)
 		goto fail;
 
-	if (atomicio(libc_read, trickled_sock, &xbuflen, sizeof(xbuflen)) !=
+	if (atomicio((ssize_t (*)(int,  const void *, size_t))libc_read,
+            trickled_sock, &xbuflen, sizeof(xbuflen)) !=
 	    sizeof(xbuflen))
 		return (-1);
 	buflen = ntohl(xbuflen);
 	if (buflen > sizeof(buf))
 		return (-1);
 
-	if (atomicio(libc_read, trickled_sock, buf, buflen) == buflen) {
+	if (atomicio((ssize_t (*)(int,  const void *, size_t))libc_read,
+            trickled_sock, buf, buflen) == buflen) {
 		if (xdr2msg(msg, buf, buflen) == -1)
 			return (-1);
 		return (0);

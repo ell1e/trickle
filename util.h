@@ -41,7 +41,12 @@
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-ssize_t    atomicio(ssize_t (*)(), int, void *, size_t);
+ssize_t atomicio(
+    ssize_t (*f) (int, const void*, size_t),
+    int fd,
+    void *_s,
+    size_t n
+);
 char      *get_progname(char *);
 
 

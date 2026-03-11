@@ -317,14 +317,16 @@ client_recvmsg(struct client *cli, struct msg *msg)
 	if (cli->s == -1)
 		return (-1);
 
-	if (atomicio(read, cli->s, &xbuflen, sizeof(xbuflen)) !=
+	if (atomicio((ssize_t (*)(int,  const void *, size_t))read,
+            cli->s, &xbuflen, sizeof(xbuflen)) !=
 	    sizeof(xbuflen))
 		return (-1);
 	buflen = ntohl(xbuflen);
 	if (buflen > sizeof(buf))
 		return (-1);
 
-	if (atomicio(read, cli->s, buf, buflen) == buflen) {
+	if (atomicio((ssize_t (*)(int,  const void *, size_t))read,
+            cli->s, buf, buflen) == buflen) {
 		if (xdr2msg(msg, buf, buflen) == -1)
 			return (-1);
 		return (0);
